@@ -1,78 +1,50 @@
-# Description
+# Travel frontend
 
-A [Nuxt 3](https://nuxt.com/docs/getting-started/introduction) based frontend that handles a simple booking and checkout process to book a travel/trip. It is used alongside the [travel-backend](https://github.com/Theofilos-Chamalis/travel-backend) backend to handle the booking and checkout process.
+The website of a small travel agency. Browse trips, hold seats for 15 minutes, then confirm them from the cart. Built with [Nuxt](https://nuxt.com) and [Tailwind CSS](https://tailwindcss.com).
 
-## Screenshots
+**[travel-frontend-app.vercel.app](https://travel-frontend-app.vercel.app)**
 
-<img src="https://i.imgur.com/Ev5K8mF.png" alt="Desktop Screenshot 1" width="900"/>
-</br>
-<img src="https://i.imgur.com/S4kY2ln.png" alt="Desktop Screenshot 2" width="900"/>
-</br>
-<img src="https://imgur.com/K6wVI22.png" alt="Desktop Screenshot 3" width="900"/>
-</br>
-<p>
-<img src="https://imgur.com/AO157Vx.png" alt="Mobile Screenshot 1" width="250"/>
-<img src="https://imgur.com/bOkKJsG.png" alt="Mobile Screenshot 2" width="250"/>
-<img src="https://imgur.com/nMZ5XN0.png" alt="Mobile Screenshot 3" width="250"/>
-</p>
+![The home page, with the next trip to leave](docs/home.webp)
 
-## Installation Steps
+![A trip to Iceland with its booking form](docs/trip.webp)
 
-Make sure to install the dependencies:
+![The cart, with two trips on hold](docs/cart.webp)
+
+## Run it locally
+
+Needs Node.js 22.13 or newer.
 
 ```bash
-# install necessary node modules (use Node v20 or higher)
 npm install
-
-# create the necessary .env file for running the app locally or in production
-$ touch .env
-
-# follow the example below to fill out the necessary environment variables or the .env.example file
-------
-PORT_NUMBER=3030
-DOMAIN=wetravel.com
-IP_ADDRESS=127.0.0.1
-HTTPS=false
-------
-```
-
-## Development Server
-
-1. Ensure the backend server is running before starting the frontend server.
-
-2. Start the development server on `http://localhost:3100`:
-
-```bash
-# npm
 npm run dev
 ```
 
-## Production
+Then open <http://localhost:3100>.
 
-Build the application for production:
+## Where the trips come from
 
-```bash
-# npm
-npm run build
-```
+On its own, the website uses built-in demo trips and needs no backend. That is how the live site runs, so nothing there is really booked.
 
-Locally preview production build:
+To use real data, start [travel-backend](https://github.com/Theofilos-Chamalis/travel-backend) and set its address:
 
 ```bash
-# npm
-npm run preview
+cp .env.example .env   # NUXT_API_URL=http://localhost:3000
+npm run dev
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The browser only talks to this website, which passes requests on to the backend. The backend therefore needs no CORS setting for it, and its address stays private.
 
-## Test
-
-First make sure to have the backend server running before initiating the tests.
+## Checks
 
 ```bash
-# e2e headless tests
-$ npm run test:e2e:headless
-
-# e2e tests with browser (interactive)
-$ npm run test:e2e
+npm run lint
+npm run typecheck
+npx playwright install chromium  # once
+npm run test:e2e                 # with NUXT_API_URL set, runs against the backend
 ```
+
+CI runs the browser tests twice: with the demo trips and with the real backend.
+
+## Photos
+
+The photos are from Wikimedia Commons, under Creative Commons licences. Authors and licences are listed on the [credits page](https://travel-frontend-app.vercel.app/credits).
