@@ -48,3 +48,7 @@ CI runs the browser tests twice: with the demo trips and with the real backend.
 ## Photos
 
 The photos are from Wikimedia Commons, under Creative Commons licences. Authors and licences are listed on the [credits page](https://travel-frontend-app.vercel.app/credits).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The photos keep their own Creative Commons licences, as listed on the credits page.

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Website of a small travel agency: browse trips, hold seats and confirm them",
   "author": "Theofilos Chamalis",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
