@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-mist: #eef3f3;
+  --color-ink: #0c2b2e;
+  --color-quiet: #4c6467;
+  --color-line: #d3dedf;
+  --color-sun: #ffb81c;
+  --color-alert: #b3261e;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display font-extrabold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+}
+
+@utility button {
+  @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors disabled:cursor-default disabled:opacity-50;
+}
+
+@utility button-sun {
+  @apply button bg-sun text-ink hover:bg-[#ffc84f];
+}
+
+@utility button-line {
+  @apply button border border-line hover:border-ink;
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-8;
+}

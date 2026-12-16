@@ -1,43 +1,50 @@
 {
-  "name": "nuxt-app",
+  "name": "travel-frontend",
+  "version": "1.0.0",
+  "description": "Website of a small travel agency: browse trips, hold seats and confirm them",
+  "author": "Theofilos Chamalis",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
+    "dev": "nuxt dev",
     "build": "nuxt build",
-    "dev": "nuxt dev -o",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
     "postinstall": "nuxt prepare",
-    "prod": "node .output/server/index.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier . --write",
-    "test:e2e": "concurrently \"nuxt dev\" \"cypress open\"",
-    "test:e2e:headless": "concurrently \"nuxt dev\" \"sleep 8 && cypress run\""
+    "typecheck": "nuxt typecheck",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@nuxtjs/tailwindcss": "^6.11.4",
-    "@pinia/nuxt": "^0.5.1",
-    "nuxt": "^3.11.2",
-    "pinia": "^2.1.7",
-    "vue": "^3.4.21",
-    "vue-router": "^4.3.0"
+    "@lucide/vue": "^1.93.0",
+    "@nuxt/fonts": "^1.2.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vueuse/core": "^15.1.0",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@nuxt/eslint-config": "^0.3.6",
-    "cypress": "^13.7.3",
-    "daisyui": "^4.10.1",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-nuxt": "^4.0.0",
-    "eslint-plugin-prettier": "^5.1.3",
-    "prettier": "^3.2.5",
-    "prettier-plugin-tailwindcss": "^0.5.13",
-    "typescript": "^5.4.5",
-    "vue-tsc": "^1.8.27"
+    "@axe-core/playwright": "^4.14.1",
+    "@nuxt/eslint": "^1.17.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.2"
   },
-  "volta": {
-    "node": "20.12.2",
-    "npm": "10.5.2"
+  "overrides": {
+    "readdir-glob": {
+      "minimatch": "^11.0.13"
+    },
+    "tar": "^8.1.9"
   }
 }
