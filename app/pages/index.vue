@@ -19,18 +19,18 @@ const orderedTrips = computed(() => {
   <div>
     <section v-if="nextTrip" class="sm:px-4">
       <div
-        class="relative isolate flex min-h-[75svh] items-end overflow-hidden sm:rounded-3xl"
+        class="sm:relative sm:isolate sm:flex sm:min-h-[75svh] sm:items-end sm:overflow-hidden sm:rounded-3xl"
       >
         <TripPhoto
           :slug="nextTrip.slug"
           sizes="100vw"
           eager
-          class="absolute inset-0 -z-20 size-full"
+          class="h-[48svh] w-full sm:absolute sm:inset-0 sm:-z-20 sm:h-full"
         />
         <div
-          class="absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/25 to-transparent"
+          class="absolute inset-0 -z-10 hidden bg-linear-to-t from-black/75 via-black/25 to-transparent sm:block"
         />
-        <div class="w-full p-5 text-white sm:p-10">
+        <div class="px-4 pt-6 sm:p-10 sm:text-white">
           <p class="text-lg font-semibold">
             Next to leave, {{ formatDates(nextTrip) }}
           </p>
