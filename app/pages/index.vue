@@ -34,7 +34,7 @@ const orderedTrips = computed(() => {
           <p class="text-lg font-semibold">
             Next to leave, {{ formatDates(nextTrip) }}
           </p>
-          <h1 class="mt-2 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">
+          <h1 class="mt-2 max-w-lg text-4xl sm:text-6xl">
             {{ nextTrip.name }}
           </h1>
           <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
